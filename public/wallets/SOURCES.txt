@@ -1,0 +1,21 @@
+Wallet logos. Each file is an unchanged copy of the wallet's own file. The marks belong to their owners.
+
+metamask.svg
+  From     MetaMask-icon-fox.svg in the logo pack at https://metamask.com/assets
+  File     https://assets.ctfassets.net/clixtyxoaeas/7zr3ud0GYjqWBDAeS8tXJo/15bf821cf3b122dbdc9f83b509b065d5/MetaMask-Logo-Pack.zip
+  SHA-256  1489898add91119438809430cb5e39293e6a9bd2b273f7f24563de1f2f33918b
+
+okx.png
+  From     OKX's GitHub organisation, repository okx/Wallet-Release
+  File     https://raw.githubusercontent.com/okx/Wallet-Release/5e957c3b3bb3df152eda795cc839895769f96543/src/public/favicon.png
+  SHA-256  8e92a97c0ca9ddfd5cc60c8826fd43aa2602fe31a46962d76506bceacf6b90c9
+
+rabby.png
+  From     Rabby's GitHub organisation, repository RabbyHub/Rabby (the extension's icon)
+  File     https://raw.githubusercontent.com/RabbyHub/Rabby/5c27f47ebd47a2326e1fc96f73c17c1274846bdd/_raw/images/icon-128.png
+  SHA-256  03bcca3b2cc4e15851a75291f40aa0677293178d817c4d9bef68e03c17e712b0
+
+zerion.svg
+  From     Zerion's brand guidelines, https://design.zerion.io/logo
+  File     https://design.zerion.io/assets/zerion_icon-square_main.9c1ae08b.svg
+  SHA-256  9c1ae08b8be307db9f8b0dc7dff7850a26127796b8937cda61d5053d2f48a61b

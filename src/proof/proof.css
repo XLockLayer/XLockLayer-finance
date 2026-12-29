@@ -1,0 +1,115 @@
+/* The certificate. 24 units of the 2400 x 1260 picture (draw.ts) are 1cqw here, so the page and the download agree. */
+@font-face { font-family: 'XLock Wide'; src: url('@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2') format('woff2'); font-weight: 200 900; font-stretch: 125%; font-display: swap; }
+
+.cert { container-type: inline-size; --t: var(--brand-white); --s: var(--brand-stone); --etch: var(--brand-ink); --edge: color-mix(in srgb, var(--brand-white) 55%, transparent); --tile: transparent; --code: var(--brand-ink); color: var(--t); }
+.cert-completed { --t: var(--brand-ink); --s: var(--brand-slate); }
+.cert-burn, .cert-none { --etch: var(--brand-silver); --edge: var(--brand-black); }
+.cert-burn { --tile: var(--brand-silver); }
+.cert-body { position: relative; overflow: hidden; border-radius: 6px; background: var(--brand-black); }
+.cert-completed .cert-body { background: var(--paper); }
+.cert-studio { position: relative; display: flex; flex-direction: column; padding: 20px; min-height: 87cqw; overflow: hidden; }
+.cert-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cert-art-wide { display: none; }
+.cert-art-tall { height: auto; aspect-ratio: 900 / 780; }
+.cert-studio > :not(.cert-art) { position: relative; }
+.cert-brand { display: flex; align-items: center; gap: 9px; font: 600 1.125rem/1 'XLock Wide', sans-serif; }
+.cert-brand .mark { height: 26px; width: auto; }
+.cert .cert-title { font-stretch: 100%; font-weight: 500; font-size: 1.125rem; line-height: 1.2; letter-spacing: -.005em; }
+.cert-figure { padding-top: 14px; }
+.cert-amount { font: 300 clamp(1.375rem, calc((100cqw - 40px) / var(--em)), 5rem)/1.04 'XLock Wide', sans-serif; margin-left: -.03em; overflow-wrap: anywhere; }
+.cert-group { display: inline-block; max-width: 100%; }
+.cert-unit { font-weight: 500; font-size: 1.375rem; line-height: 1.3; margin-top: 6px; overflow-wrap: anywhere; }
+.cert-line { color: var(--s); line-height: 1.35; }
+/* On a narrow plate the picture keeps the upper part and the words stand below it, on the same ground. */
+.cert-title { margin-top: auto; padding-top: 74cqw; }
+.cert-body .cert-studio::after { content: ''; position: absolute; z-index: 0; left: 0; right: 0; top: 52cqw; height: 35cqw; background: linear-gradient(transparent, var(--brand-black)); }
+.cert-completed .cert-body .cert-studio::after { background: linear-gradient(transparent, var(--paper)); }
+.cert-title, .cert-figure { z-index: 1; }
+
+.cert-band { position: relative; display: grid; grid-template: 'serial code' auto 'rows rows' auto / minmax(0, 1fr) auto; gap: 20px 16px; border-top: 2px solid var(--brand-white); padding: 20px 20px 24px; color: var(--etch); text-shadow: 0 1px 0 var(--edge); font-size: .9375rem; line-height: 1.35; overflow: hidden; }
+/* a taller plate enlarges the picture: its own polished edge is left outside and drawn as a line instead */
+.cert-steel { position: absolute; inset: -28px 0 0; width: 100%; height: calc(100% + 28px); object-fit: cover; object-position: 18% 0; }
+.cert-burn .cert-band, .cert-none .cert-band { border-color: var(--brand-silver); }
+.cert-band > :not(.cert-steel) { position: relative; }
+.cert-serial { grid-area: serial; display: grid; align-content: space-between; }
+.cert-name, .cert-rows dt { font-weight: 620; }
+.cert-id { font: 300 clamp(1.25rem, calc(42cqw / var(--em)), 5.5rem)/1.02 'XLock Wide', sans-serif; margin-left: -.03em; overflow-wrap: anywhere; }
+.cert-rows { grid-area: rows; display: grid; gap: 12px; }
+.cert-rows dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.cert-code { grid-area: code; display: block; width: clamp(136px, 43cqw, 220px); aspect-ratio: 1; margin: -10px -12px -10px 0; color: var(--code); background: var(--tile); }
+.cert-burn .cert-code { margin: 0; }
+
+.is-brief .cert-studio { min-height: 0; }
+.is-brief .cert-title { padding-top: 47cqw; }
+.is-brief .cert-art-tall { top: -7cqw; }
+.is-brief .cert-body .cert-studio::after { top: 40cqw; }
+.is-brief .cert-amount { font-size: clamp(1.375rem, calc((100cqw - 40px) / var(--em)), 4rem); }
+.is-brief .cert-band { display: block; padding-block: 10px; }
+.is-brief .cert-serial { display: flex; align-items: baseline; gap: 12px; }
+.is-brief .cert-serial > :last-child { margin-left: auto; }
+.is-brief .cert-id { font-size: clamp(1.25rem, calc(40cqw / var(--em)), 2.5rem); }
+
+.cert-message { font: 300 clamp(1.9rem, 8.6cqw, 5.5rem)/1.04 'XLock Wide', sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+.cert-none .cert-figure { margin-top: auto; padding-top: 72cqw; z-index: 1; }
+.cert-note { grid-column: 1 / -1; display: grid; gap: 18px; align-content: center; justify-items: start; font-size: 1.0625rem; max-width: 34em; min-height: 120px; }
+.cert-links { display: flex; flex-wrap: wrap; gap: 6px; text-shadow: none; }
+
+@container (min-width: 720px) {
+  .cert-studio { height: 33.3333cqw; min-height: 0; padding: 0; display: block; }
+  .cert-body .cert-studio::after { display: none; }
+  .cert-art-wide { display: block; }
+  .cert-art-tall { display: none; }
+  .cert-studio > .cert-brand { position: absolute; left: 4.6667cqw; top: 3.8333cqw; gap: 1.2cqw; font-size: 2.0833cqw; }
+  .cert-brand .mark { height: 3.5cqw; }
+  .cert .cert-studio > .cert-title { position: absolute; left: 4.6667cqw; top: 10.05cqw; margin: 0; padding: 0; font-size: 1.9167cqw; line-height: 1.2; }
+  .cert-studio > .cert-figure { position: absolute; left: 4.6667cqw; bottom: 1.25cqw; width: 53.75cqw; margin: 0; padding: 0; }
+  .cert-amount { font-size: clamp(3cqw, calc(53.75cqw / var(--em)), 10.4167cqw); line-height: 1.02; }
+  .cert-unit { font-size: 2.6667cqw; line-height: 1.2; margin-top: .75cqw; }
+  .cert-line { font-size: 1.6667cqw; line-height: 1.45; }
+  .cert-band { height: 19.1667cqw; padding: 0; border: 0; display: block; font-size: 1.3333cqw; line-height: 1.2; }
+  .cert-steel { inset: 0; height: 100%; object-fit: fill; }
+  .cert-band > .cert-serial { position: absolute; left: 4.6667cqw; top: 2.45cqw; bottom: 2.75cqw; width: 22cqw; align-content: space-between; }
+  .cert-id { font-size: clamp(1.2cqw, calc(21.5cqw / var(--em)), 9.1667cqw); line-height: 1; }
+  .cert-band > .cert-rows { position: absolute; left: 30cqw; top: 2.45cqw; width: 48cqw; gap: 1.5458cqw; }
+  .cert-rows > div { display: grid; grid-template-columns: 7.75cqw 1fr; }
+  .cert-rows dd { white-space: nowrap; }
+  .cert-band > .cert-code { position: absolute; right: 3.333cqw; top: 1.083cqw; width: 17cqw; margin: 0; }
+  .cert-none .cert-studio > .cert-figure { bottom: 3cqw; padding: 0; }
+  .cert-message { font-size: 5cqw; }
+  .cert-none .cert-band { height: auto; min-height: 19.1667cqw; display: grid; align-items: center; padding: 28px 4.6667cqw; }
+  .cert-none .cert-band > .cert-note { max-width: 40em; min-height: 0; }
+}
+
+/* the page around it */
+.proof-header { position: absolute; }
+.proof { padding-top: 92px; display: grid; gap: clamp(36px, 5vw, 72px); max-width: 1320px; min-height: 78svh; align-content: start; }
+.proof-under { display: grid; gap: 40px; }
+.proof-count { font-stretch: 125%; font-weight: 300; font-size: clamp(2.4rem, 1.4rem + 4vw, 4.75rem); line-height: 1.1; letter-spacing: -.02em; margin: 10px 0 8px; font-variant-numeric: normal; }
+.proof-live .muted { max-width: 28em; }
+.proof-h { font-weight: 560; font-size: 1.125rem; margin-bottom: 16px; }
+.share { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.share .btn { padding-inline: 14px; }
+.share .btn:only-child, .share .btn-solid { grid-column: 1 / -1; min-height: 60px; }
+.proof-now, .proof-side { display: grid; gap: 40px; align-content: start; min-width: 0; }
+.proof-facts { display: grid; gap: 16px; }
+.proof-facts dt { color: var(--muted); font-size: .9375rem; }
+.proof-facts dd { overflow-wrap: anywhere; }
+.proof-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; margin-top: clamp(48px, 8vw, 120px); padding-block: 16px max(24px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: .9375rem; max-width: 1320px; }
+@media (min-width: 860px) {
+  .proof { padding-top: 100px; }
+  .proof-under { grid-template-columns: 1fr minmax(380px, 40%); align-items: start; }
+}
+
+/* It arrives once: the plate rises to meet the lock, and the light crosses it. Nothing moves afterwards. */
+@media (prefers-reduced-motion: no-preference) {
+  .cert:not(.cert-none) .cert-art { animation: cert-settle 1.3s var(--settle) both; }
+  .cert:not(.cert-none) .cert-band { animation: cert-rise .9s .12s var(--settle) both; }
+  .cert:not(.cert-none) .cert-band::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 38%, color-mix(in srgb, var(--brand-white) 62%, transparent) 50%, transparent 62%); mix-blend-mode: soft-light; transform: translateX(-100%); animation: cert-light 1.4s .7s ease-in-out both; }
+  .cert:not(.cert-none) .cert-title, .cert:not(.cert-none) .cert-figure { animation: cert-show .7s .3s both; }
+  .cert.is-busy .cert-message { animation: cert-wait 1.6s ease-in-out infinite alternate; }
+}
+@keyframes cert-settle { from { transform: scale(1.045); opacity: .2; } }
+@keyframes cert-rise { from { transform: translateY(101%); } }
+@keyframes cert-light { to { transform: translateX(100%); } }
+@keyframes cert-show { from { opacity: 0; } }
+@keyframes cert-wait { to { opacity: .55; } }

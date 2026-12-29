@@ -1,0 +1,15 @@
+# dependencies and build output
+node_modules/
+dist/
+.hardhat/
+.wrangler/
+
+# local settings and keys
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+
+# logs and local test output
+*.log
+.qa/

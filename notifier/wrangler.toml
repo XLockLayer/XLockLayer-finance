@@ -1,0 +1,25 @@
+name = "xlock-notifier"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+# The worker only runs on the cron; it has no public URL.
+workers_dev = false
+
+[triggers]
+crons = ["* * * * *"]
+
+[observability]
+enabled = true
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "PASTE_KV_ID_HERE"
+
+[vars]
+TELEGRAM_CHAT_ID = "PASTE_CHAT_ID_HERE"
+CONTRACT_ADDRESS = "0x86c888762623c3BC26441f8C8Eb943C56A5DDe33"
+SITE_URL = "https://xlock.finance"
+START_ID = "2"
+RPC_URL = "https://rpc.xlayer.tech"
+
+# Secret (set with `npx wrangler secret put NAME`, never in this file):
+#   TELEGRAM_BOT_TOKEN

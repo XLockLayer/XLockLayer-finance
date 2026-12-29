@@ -1,0 +1,39 @@
+/*
+ * Every colour literal of the interface lives here. Each was sampled from the brand artwork:
+ *   brand/     = the mark on its grey ground (JPEG)
+ *   reference/ = the banner (JPEG, not part of this repository)
+ * All other tones are color-mix() or transparency of these.
+ */
+:root {
+  --brand-ink: #161614; /* brand/: fill of the mark, mean of two flat patches */
+  --brand-stone: #a6a6a6; /* brand/: ground behind the mark */
+  --brand-black: #050505; /* reference/: banner ground */
+  --brand-white: #f9f9f9; /* reference/: logo and "XLock" lettering */
+  --brand-silver: #c6c6c6; /* reference/: ".finance" lettering, 95th percentile */
+  --brand-mist: #d6d6d6; /* reference/: tagline lettering, 95th percentile */
+  --brand-slate: #4b4b4b; /* reference/: lit face of the corner tiles */
+  --brand-graphite: #212121; /* reference/: mid face of the corner tiles */
+  --brand-coal: #131313; /* reference/: shaded face of the corner tiles */
+
+  --paper: color-mix(in srgb, var(--brand-white) 92%, var(--brand-stone));
+  --paper-sunk: color-mix(in srgb, var(--brand-white) 76%, var(--brand-stone));
+}
+
+.on-dark,
+body {
+  --bg: var(--brand-black);
+  --fg: var(--brand-white);
+  --muted: var(--brand-stone);
+  --line: color-mix(in srgb, var(--brand-white) 16%, transparent);
+  --field: var(--brand-coal);
+  --raise: var(--brand-coal);
+}
+
+.on-light {
+  --bg: var(--paper);
+  --fg: var(--brand-ink);
+  --muted: color-mix(in srgb, var(--brand-ink) 72%, var(--brand-stone));
+  --line: color-mix(in srgb, var(--brand-ink) 18%, transparent);
+  --field: var(--brand-white);
+  --raise: var(--brand-white);
+}
