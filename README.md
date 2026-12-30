@@ -1,6 +1,25 @@
+<div align="center">
+
 # XLock
 
 **Lock · Burn · Build Trust**
+
+Token locking and burning on X Layer, with a public on-chain record for every lock.
+
+[![LIVE](https://img.shields.io/badge/LIVE-xlock.finance-00e5a0?style=flat-square&labelColor=000000)](https://xlock.finance)
+![Network](https://img.shields.io/badge/Network-X%20Layer%20196-ffffff?style=flat-square&labelColor=000000)
+![Solidity](https://img.shields.io/badge/Solidity-0.8.20-8a8a8a?style=flat-square&labelColor=000000)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-Pages%20%2B%20Workers-f6821f?style=flat-square&labelColor=000000)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&labelColor=000000)
+![Preact](https://img.shields.io/badge/Preact-673ab8?style=flat-square&labelColor=000000)
+![viem](https://img.shields.io/badge/viem-ffffff?style=flat-square&labelColor=000000)
+![License](https://img.shields.io/badge/License-MIT-ffffff?style=flat-square&labelColor=000000)
+
+[Website](https://xlock.finance) · [Docs](https://xlock.finance/docs) · [X](https://x.com/XLockLayer) · [Telegram alerts](https://t.me/XLockLayer)
+
+</div>
+
+---
 
 XLock is a token locking and burning app on X Layer (chain ID 196, gas token OKB). A wallet locks ERC-20 tokens
 until a date it chooses. It can move that date later, withdraw after it, or burn the locked tokens. Anyone can
@@ -17,6 +36,19 @@ Independent project, not affiliated with OKX or X Layer.
 | Telegram | <https://t.me/XLockLayer> |
 
 ## Architecture
+
+```
+Browser · Preact + viem
+  Home · Docs · Dashboard · Create · My locks · Explore · Tokens · Proof
+        │  reads the chain directly, wallet signs transactions
+        ▼
+X Layer (chain 196) · XLock contract
+  lock · extend · withdraw · burn · fee
+        ▲                              ▲
+        │                              │ reads every minute
+Cloudflare Pages                  Cloudflare Worker · notifier
+  static site + Functions           └─► Telegram channel @XLockLayer
+```
 
 | Part | Folder | What it is |
 | --- | --- | --- |
